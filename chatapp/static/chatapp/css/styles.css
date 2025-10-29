@@ -1,0 +1,289 @@
+/* --- CSS Variables for Easy Theming --- */
+:root {
+    --bg-primary: #1a1a2e;        /* Darkest background */
+    --bg-secondary: #1f4068;      /* Slightly lighter background for app body */
+    --bg-tertiary: #162447;       /* Header and input area background */
+    --text-primary: #e0e0e0;      /* Light text for general content */
+    --text-secondary: #a9a9b9;    /* Slightly muted text for less emphasis */
+    --accent-primary: #e43f5a;    /* Bright accent color for buttons/highlights */
+    --accent-secondary: #0f1c3a;  /* Darker accent for subtle details */
+    --user-msg-bg: #4a90e2;       /* User message bubble background (blue) */
+    --ai-msg-bg: #3b3d55;         /* AI message bubble background (darker grey-purple) */
+    --border-radius-main: 15px;
+    --border-radius-msg: 20px;
+    --font-family: 'Poppins', sans-serif;
+}
+
+/* --- General Resets & Body Styling --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Use min-height to ensure it fills viewport but allows scrolling */
+    padding: 1rem;
+    overflow: hidden; /* Prevent body scrollbar if chat app is larger than viewport */
+}
+
+/* --- Main App Container --- */
+.chat-app {
+    width: 100%;
+    max-width: 768px; /* Slightly wider for better content display */
+    height: 90vh; /* Fixed height for chat container */
+    max-height: 900px; /* Cap max height for very large screens */
+    background-color: var(--bg-secondary);
+    border-radius: var(--border-radius-main);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4); /* Deeper shadow */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Keep internal scrolling contained */
+    transition: all 0.3s ease-in-out; /* Smooth transitions for potential theme changes */
+}
+
+/* --- Header --- */
+.header {
+    background-color: var(--bg-tertiary);
+    padding: 1.2rem 1.5rem;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600; /* Bolder header text */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    z-index: 10;
+    border-top-left-radius: var(--border-radius-main);
+    border-top-right-radius: var(--border-radius-main);
+}
+
+/* --- Chat Messages Container --- */
+.chat-container {
+    flex-grow: 1; /* Takes all available space */
+    padding: 1.5rem;
+    overflow-y: auto; /* Enable vertical scrolling */
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* Space between message bubbles */
+}
+
+/* Custom Scrollbar for a cleaner look */
+.chat-container::-webkit-scrollbar {
+    width: 8px;
+}
+.chat-container::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+.chat-container::-webkit-scrollbar-thumb {
+    background-color: var(--accent-secondary); /* Darker accent for scrollbar */
+    border-radius: 20px;
+    border: 2px solid var(--bg-secondary); /* Give some padding */
+}
+
+/* --- Message Bubbles --- */
+.message {
+    max-width: 80%; /* Allow messages to be a bit wider */
+    padding: 0.85rem 1.35rem;
+    border-radius: var(--border-radius-msg);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.4s ease forwards; /* Slightly faster fade-in */
+    line-height: 1.55;
+    word-break: break-word; /* Ensure long words break correctly */
+    box-shadow: 0 2px 5px rgba(205, 200, 200, 0.1);
+}
+
+.user-message {
+    background-color: var(--user-msg-bg);
+    align-self: flex-end; /* Aligns to the right */
+    color: white; /* White text for contrast on blue */
+    border-bottom-right-radius: 5px; /* Softer corner to indicate 'tail' */
+}
+
+.ai-message {
+    background-color: var(--ai-msg-bg);
+    align-self: flex-start; /* Aligns to the left */
+    color: var(--text-primary);
+    border-bottom-left-radius: 5px; /* Softer corner to indicate 'tail' */
+}
+
+/* Fade-in animation for new messages */
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Input Controls --- */
+.chat-controls {
+    display: flex;
+    align-items: flex-end; /* Align input and button at the bottom */
+    padding: 1rem 1.5rem;
+    background-color: var(--bg-tertiary);
+    gap: 0.8rem; /* Space between input and button */
+    border-bottom-left-radius: var(--border-radius-main);
+    border-bottom-right-radius: var(--border-radius-main);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.25); /* Shadow for controls */
+}
+
+.prompt-input {
+    flex-grow: 1; /* Takes most of the available space */
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--accent-secondary); /* Subtle border */
+    border-radius: 25px; /* More rounded input field */
+    padding: 0.8rem 1.2rem;
+    font-family: var(--font-family);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    resize: none; /* Prevents user from manually resizing textarea */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    max-height: 150px; /* Limit height to prevent taking up too much screen */
+    min-height: 48px; /* Ensure a minimum height for one line */
+    line-height: 1.4;
+    overflow-y: auto; /* Scroll if content exceeds max-height */
+}
+
+.prompt-input:focus {
+    outline: none;
+    border-color: var(--accent-primary); /* Highlight on focus */
+    box-shadow: 0 0 0 2px rgba(var(--accent-primary-rgb, 228, 63, 90), 0.3); /* Soft glow */
+}
+
+.send-btn {
+    width: 50px; /* Fixed width and height for a perfect circle */
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--accent-primary);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    flex-shrink: 0; /* Prevents button from shrinking */
+}
+
+.send-btn svg {
+    transform: translateX(1px); /* Slightly adjust icon for visual balance */
+}
+
+.send-btn:hover {
+    background-color: #d12e47; /* Slightly darker red on hover */
+    transform: scale(1.05); /* Gentle scale effect */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.send-btn:disabled {
+    background-color: var(--bg-secondary); /* Muted background when disabled */
+    cursor: not-allowed;
+    transform: none; /* No scale effect when disabled */
+    box-shadow: none;
+    opacity: 0.6;
+}
+
+/* --- Typing Indicator Animation --- */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.4em; /* Space between dots */
+    padding-left: 1.2rem; /* Indent like a regular AI message */
+    background-color: var(--ai-msg-bg); /* Match AI bubble background */
+}
+
+.typing-indicator span {
+    height: 8px;
+    width: 8px;
+    background-color: var(--text-secondary); /* Dot color */
+    border-radius: 50%;
+    display: inline-block;
+    animation: bounce 1.2s infinite ease-in-out both; /* Smoother animation speed */
+    opacity: 0.7;
+}
+
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0s; } /* Added for clarity */
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); opacity: 0.4; }
+    40% { transform: scale(1.0); opacity: 1; }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .chat-app {
+        height: 100vh; /* Full screen height on smaller devices */
+        border-radius: 0; /* No border-radius on full-screen mobile */
+    }
+
+    .header {
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+    }
+
+    .chat-controls {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        padding: 0.8rem 1rem;
+    }
+
+    .message {
+        max-width: 90%; /* Wider messages on smaller screens */
+        padding: 0.7rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+    }
+    .chat-app {
+        max-width: 100%;
+    }
+    .header h1 {
+        font-size: 1rem;
+    }
+    .prompt-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.9rem;
+    }
+    .send-btn {
+        width: 45px;
+        height: 45px;
+    }
+}
+.mic-btn {
+  background: #f1f1f1;
+  border: none;
+  border-radius: 50%;
+  padding: 10px;
+  margin-left: 5px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: background 0.3s ease;
+}
+
+.mic-btn:hover {
+  background: #ddd;
+}
+
+.typing-indicator span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px;
+  background: #666;
+  border-radius: 50%;
+  animation: blink 1.4s infinite both;
+}
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0; }
+  40% { opacity: 1; }
+}
