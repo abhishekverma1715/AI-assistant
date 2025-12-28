@@ -49,6 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
         inputBox.value = "";
         adjustInputHeight();
         sendBtn.disabled = true;
+        sendBtn.classList.add('loading'); // Show loading spinner
         inputBox.disabled = true;
         showTypingIndicator();
 
@@ -73,6 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
             addMessage("Network error. Please check your connection and try again.", 'ai');
         } finally {
             sendBtn.disabled = false;
+            sendBtn.classList.remove('loading'); // Hide loading spinner
             inputBox.disabled = false;
             inputBox.focus();
         }
