@@ -287,3 +287,22 @@ body {
   0%, 80%, 100% { opacity: 0; }
   40% { opacity: 1; }
 }
+
+/* Pulse animation for active mic state */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(228, 63, 90, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(228, 63, 90, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(228, 63, 90, 0);
+    }
+}
+
+.mic-btn.listening {
+    animation: pulse 1.5s infinite;
+    background-color: #ffdddd;
+    color: var(--accent-primary);
+}
