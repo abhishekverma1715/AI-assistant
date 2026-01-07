@@ -91,6 +91,8 @@ document.addEventListener('DOMContentLoaded', () => {
             console.log("🎙️ Mic started listening...");
             isListening = true;
             micBtn.textContent = "🛑";
+            micBtn.classList.add("listening");
+            micBtn.setAttribute("aria-label", "Stop voice input");
         };
 
         recognition.onresult = (event) => {
@@ -111,6 +113,8 @@ document.addEventListener('DOMContentLoaded', () => {
             console.log("🛑 Mic stopped listening.");
             isListening = false;
             micBtn.textContent = "🎤";
+            micBtn.classList.remove("listening");
+            micBtn.setAttribute("aria-label", "Start voice input");
         };
 
         micBtn.addEventListener("click", () => {
