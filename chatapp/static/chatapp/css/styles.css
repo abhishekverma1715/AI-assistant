@@ -273,6 +273,18 @@ body {
   background: #ddd;
 }
 
+@keyframes pulse-red {
+    0% { box-shadow: 0 0 0 0 rgba(228, 63, 90, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(228, 63, 90, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(228, 63, 90, 0); }
+}
+
+.mic-btn.listening {
+    background-color: #ffdddd;
+    color: var(--accent-primary);
+    animation: pulse-red 1.5s infinite;
+}
+
 .typing-indicator span {
   display: inline-block;
   width: 6px;
