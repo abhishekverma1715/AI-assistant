@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+.env
+db.sqlite3
+verification/
+.DS_Store
