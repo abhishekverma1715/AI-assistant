@@ -6,6 +6,7 @@
     --text-primary: #e0e0e0;      /* Light text for general content */
     --text-secondary: #a9a9b9;    /* Slightly muted text for less emphasis */
     --accent-primary: #e43f5a;    /* Bright accent color for buttons/highlights */
+    --accent-primary-rgb: 228, 63, 90; /* RGB for rgba usage */
     --accent-secondary: #0f1c3a;  /* Darker accent for subtle details */
     --user-msg-bg: #4a90e2;       /* User message bubble background (blue) */
     --ai-msg-bg: #3b3d55;         /* AI message bubble background (darker grey-purple) */
@@ -171,6 +172,11 @@ body {
 
 .send-btn svg {
     transform: translateX(1px); /* Slightly adjust icon for visual balance */
+}
+
+.send-btn:focus-visible, .mic-btn:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
 }
 
 .send-btn:hover {
