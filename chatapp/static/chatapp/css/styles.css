@@ -187,6 +187,12 @@ body {
     opacity: 0.6;
 }
 
+.send-btn:focus-visible,
+.mic-btn:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
 /* --- Typing Indicator Animation --- */
 .typing-indicator {
     display: flex;
