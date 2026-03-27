@@ -91,6 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
             console.log("🎙️ Mic started listening...");
             isListening = true;
             micBtn.textContent = "🛑";
+            micBtn.setAttribute('aria-label', 'Stop voice input');
         };
 
         recognition.onresult = (event) => {
@@ -105,12 +106,14 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error("❌ Speech recognition error:", event.error);
             addMessage("Speech recognition error: " + event.error, 'ai');
             micBtn.textContent = "🎤";
+            micBtn.setAttribute('aria-label', 'Start voice input');
         };
 
         recognition.onend = () => {
             console.log("🛑 Mic stopped listening.");
             isListening = false;
             micBtn.textContent = "🎤";
+            micBtn.setAttribute('aria-label', 'Start voice input');
         };
 
         micBtn.addEventListener("click", () => {
@@ -124,6 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
         console.warn("Speech Recognition not supported in this browser.");
         micBtn.disabled = true;
         micBtn.title = "Speech Recognition not supported";
+        micBtn.setAttribute('aria-label', 'Speech Recognition not supported');
     }
 
     // --- Event Listeners ---
