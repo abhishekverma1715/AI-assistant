@@ -259,18 +259,29 @@ body {
     }
 }
 .mic-btn {
-  background: #f1f1f1;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
   border: none;
   border-radius: 50%;
-  padding: 10px;
-  margin-left: 5px;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   cursor: pointer;
-  font-size: 18px;
-  transition: background 0.3s ease;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  flex-shrink: 0;
 }
 
 .mic-btn:hover {
-  background: #ddd;
+  background: var(--bg-primary);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.mic-btn:focus-visible,
+.send-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg-tertiary), 0 0 0 4px var(--accent-primary);
 }
 
 .typing-indicator span {
