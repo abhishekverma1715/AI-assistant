@@ -154,6 +154,12 @@ body {
     box-shadow: 0 0 0 2px rgba(var(--accent-primary-rgb, 228, 63, 90), 0.3); /* Soft glow */
 }
 
+.send-btn:focus-visible,
+.mic-btn:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
 .send-btn {
     width: 50px; /* Fixed width and height for a perfect circle */
     height: 50px;
