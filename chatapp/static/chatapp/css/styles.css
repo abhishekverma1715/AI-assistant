@@ -187,6 +187,11 @@ body {
     opacity: 0.6;
 }
 
+.send-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--bg-secondary), 0 0 0 5px var(--accent-primary);
+}
+
 /* --- Typing Indicator Animation --- */
 .typing-indicator {
     display: flex;
@@ -271,6 +276,11 @@ body {
 
 .mic-btn:hover {
   background: #ddd;
+}
+
+.mic-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--accent-primary);
 }
 
 .typing-indicator span {
